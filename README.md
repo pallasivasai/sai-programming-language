@@ -247,3 +247,50 @@ The project is in an early design stage. For a major change, open an issue descr
 ---
 
 **SAI is an independent experimental language project.** The project name does not imply compatibility with any existing language or compiler.
+
+
+## Engineering standards
+
+SAI is developed as a language-engineering project. Design decisions must be explicit, implementation work must be testable, and claims must be supported by repository evidence.
+
+### Engineering principles
+
+1. **Specification-driven development** — define syntax, semantics, invariants, and error behaviour before relying on implementation details.
+2. **Modular architecture** — keep source handling, lexer, parser, semantic analysis, IR, execution engines, runtime, and tooling independently testable.
+3. **Correctness before optimization** — establish conformance tests and correctness baselines before performance work.
+4. **Memory and type safety** — document ownership, lifetimes, mutability, aliasing, and concurrency guarantees; reject unsafe ambiguity.
+5. **Security by design** — review file, process, network, FFI, and package operations for capability boundaries and attack surface.
+6. **Cross-platform engineering** — isolate platform-specific behaviour and test supported operating systems in CI as support is added.
+7. **Reproducible performance work** — publish benchmark code, environment, workload, compiler settings, and raw results.
+8. **Maintainability** — prefer small modules, clear naming, focused changes, and useful diagnostics over premature abstraction.
+9. **Documentation as part of implementation** — update specifications, examples, and migration notes alongside behaviour changes.
+10. **Evidence-based status** — distinguish implemented, experimental, planned, and deferred features in issues, documentation, and release notes.
+
+### Definition of done
+
+A language feature is not considered complete until:
+
+- Its syntax and semantics are documented.
+- Invalid input produces predictable diagnostics with source locations where applicable.
+- Unit and integration tests cover normal cases, boundary cases, and failure cases.
+- The feature passes the relevant conformance tests.
+- Memory-safety, security, and portability implications have been reviewed.
+- Examples and user-facing documentation are updated.
+- The implementation status is accurately reflected in the roadmap.
+
+### Development workflow
+
+```mermaid
+flowchart TD
+    A["Problem or language proposal"] --> B["Design and trade-off review"]
+    B --> C["Specification update"]
+    C --> D["Small implementation change"]
+    D --> E["Unit and integration tests"]
+    E --> F{"Checks pass?"}
+    F -- "No" --> D
+    F -- "Yes" --> G["Review safety and portability"]
+    G --> H["Update documentation and status"]
+    H --> I["Merge with a focused commit"]
+```
+
+For the detailed process, see [Engineering Standards](docs/ENGINEERING_STANDARDS.md).
